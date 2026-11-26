@@ -34,5 +34,5 @@ npm run build               # type-check + production build
 - `GET /api/health` — Health check
 
 ## Deployment (Vercel Backend + Cloudflare Pages Frontend)
-- **Backend (Vercel)**: Set Root Directory to `backend`. `backend/api/index.py` + `backend/vercel.json` + `backend/.vercelignore` are pre-configured. Optional env vars: `CORS_ORIGINS` (comma-separated origins, e.g. custom domain). `*.pages.dev` is already allowed by default.
+- **Backend (Vercel)**: Set Root Directory to `backend` and Framework Preset to `FastAPI` (or leave default zero-config). Vercel automatically detects `backend/app/main.py` (`app`) and `backend/requirements.txt`, while `backend/.vercelignore` excludes local `.venv/` and caches. `*.pages.dev` is allowed by default; set `CORS_ORIGINS` env var for custom domains.
 - **Frontend (Cloudflare Pages)**: Set Root Directory to `frontend`, Build command `npm run build`, Build output directory `dist`, and Environment Variable `VITE_API_URL=https://<your-vercel-backend>.vercel.app`.

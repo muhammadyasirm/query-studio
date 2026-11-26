@@ -159,8 +159,3 @@ def test_root_and_cloudflare_pages_cors():
         "Access-Control-Request-Method": "POST",
     })
     assert res.headers.get("access-control-allow-origin") == "https://query-studio.pages.dev"
-
-
-def test_vercel_entrypoint_exports_app():
-    from api.index import app as vercel_app
-    assert vercel_app is app
